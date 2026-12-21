@@ -221,6 +221,33 @@ footer{margin-top:90px;border-top:1px solid var(--line);overflow:hidden}
 <g transform="translate(172,28)"><rect width="78" height="150" rx="14" class="cardf" stroke="var(--line)" stroke-width="2"/><rect x="10" y="24" width="44" height="14" rx="7" fill="var(--mut)" opacity=".3"/><rect x="24" y="46" width="44" height="14" rx="7" class="accf"/><rect x="10" y="68" width="50" height="14" rx="7" fill="var(--mut)" opacity=".3"/><rect x="20" y="90" width="48" height="14" rx="7" class="accf"/><rect x="10" y="126" width="58" height="12" rx="6" fill="var(--mut)" opacity=".2"/></g>
 </svg>
 </template>
+<template id="t-wine">
+<svg viewBox="0 0 320 200" role="img" aria-label="Accuracy of three models: Random Forest 83.1%, Logistic Regression 77.0%, Decision Tree 75.9%">
+<rect width="320" height="200" fill="url(#dots)" style="color:var(--fg)"/>
+<text x="20" y="30" font-size="12" class="mutf">Test accuracy, good vs bad white wine</text>
+<text x="20" y="62" font-size="12" class="ink">Random Forest</text>
+<rect x="20" y="68" width="232" height="20" rx="6" class="accf"/><text x="210" y="83" font-size="12" font-weight="700" fill="#fff">83.1%</text>
+<text x="20" y="108" font-size="12" class="ink">Logistic Regression</text>
+<rect x="20" y="114" width="216" height="20" rx="6" fill="var(--mut)" opacity=".45"/><text x="194" y="129" font-size="12" font-weight="700" class="ink">77.0%</text>
+<text x="20" y="154" font-size="12" class="ink">Decision Tree</text>
+<rect x="20" y="160" width="212" height="20" rx="6" fill="var(--mut)" opacity=".3"/><text x="190" y="175" font-size="12" font-weight="700" class="ink">75.9%</text>
+<g transform="translate(282,34)" fill="none" stroke="var(--acc2)" stroke-width="2" stroke-linecap="round"><path d="M-10 0 H10 Q10 16 0 18 Q-10 16 -10 0Z"/><path d="M0 18 V32 M-7 32 H7"/></g>
+</svg>
+</template>
+<template id="t-rock">
+<svg viewBox="0 0 320 200" role="img" aria-label="Scatter of 48 rock samples on two principal components, grouped into clusters">
+<rect width="320" height="200" fill="url(#dots)" style="color:var(--fg)"/>
+<text x="20" y="30" font-size="12" class="mutf">PCA of 48 rock samples, PC1 + PC2 &gt; 88%</text>
+<g class="lin" stroke-width="1"><line x1="30" y1="170" x2="300" y2="170"/><line x1="30" y1="44" x2="30" y2="170"/></g>
+<text x="270" y="186" font-size="10" class="mutf">PC1</text><text x="36" y="52" font-size="10" class="mutf">PC2</text>
+<ellipse cx="90" cy="120" rx="46" ry="28" fill="var(--acc)" opacity=".1" stroke="var(--acc)" stroke-dasharray="3 3"/>
+<ellipse cx="190" cy="90" rx="40" ry="26" fill="var(--acc2)" opacity=".1" stroke="var(--acc2)" stroke-dasharray="3 3"/>
+<ellipse cx="260" cy="140" rx="28" ry="20" fill="var(--mut)" opacity=".1" stroke="var(--mut)" stroke-dasharray="3 3"/>
+<g class="accf"><circle cx="66" cy="118" r="4"/><circle cx="80" cy="128" r="4"/><circle cx="92" cy="110" r="4"/><circle cx="104" cy="126" r="4"/><circle cx="118" cy="116" r="4"/><circle cx="74" cy="104" r="4"/><circle cx="98" cy="136" r="4"/></g>
+<g class="acc2f"><circle cx="170" cy="86" r="4"/><circle cx="186" cy="98" r="4"/><circle cx="200" cy="80" r="4"/><circle cx="212" cy="96" r="4"/><circle cx="178" cy="74" r="4"/><circle cx="196" cy="106" r="4"/></g>
+<g fill="var(--mut)"><circle cx="250" cy="136" r="4"/><circle cx="264" cy="148" r="4"/><circle cx="272" cy="132" r="4"/><circle cx="256" cy="152" r="4"/></g>
+</svg>
+</template>
 
 <div class="wrap">
 <main>
@@ -269,6 +296,8 @@ footer{margin-top:90px;border-top:1px solid var(--line);overflow:hidden}
 <section id="dat"><div class="sh"><h2>Data &amp; Software</h2><a class="lk" href="#data">View all</a></div>
 <div class="grid">
 <a class="card" href="#data"><div class="th" data-t="t-retail"></div><div class="bd"><span class="tag">GCP · Spark</span><h3>Cloud Retail Analytics Pipeline</h3><p>ETL from Cloud Storage to BigQuery and Databricks, with customer segmentation.</p></div></a>
+<a class="card" href="#data"><div class="th" data-t="t-wine"></div><div class="bd"><span class="tag">R · Classification</span><h3>White Wine Quality Prediction</h3><p>Three classifiers compared on 11 lab measurements; Random Forest reaches 83.1%.</p></div></a>
+<a class="card" href="#data"><div class="th" data-t="t-rock"></div><div class="bd"><span class="tag">R · PCA · Clustering</span><h3>Statistical Learning on Rock Samples</h3><p>Distribution fitting, PCA and four clustering methods on 48 reservoir rock samples.</p></div></a>
 <a class="card" href="#data"><div class="th" data-t="t-android"></div><div class="bd"><span class="tag">Android · Kotlin</span><h3>Production Android Apps</h3><p>Two years building and shipping mobile apps at AI Box.</p></div></a>
 </div></section>
 
@@ -286,7 +315,7 @@ footer{margin-top:90px;border-top:1px solid var(--line);overflow:hidden}
 <dl class="skills">
 <dt>Robotics &amp; RL</dt><dd>NVIDIA Isaac Lab, Isaac Sim, PhysX, PPO, SAC, TD3, RSL-RL, domain randomization, sensor and actuator modelling</dd>
 <dt>Computer vision</dt><dd>PyTorch, Torchvision, Ultralytics YOLO, ResNet, EfficientNet, transfer learning, augmentation, Grad-CAM</dd>
-<dt>Data &amp; cloud</dt><dd>NumPy, Pandas, scikit-learn, Matplotlib, Google Cloud, BigQuery, Apache Spark, Databricks</dd>
+<dt>Data &amp; cloud</dt><dd>NumPy, Pandas, scikit-learn, Matplotlib, R (tidyverse, caret), PCA and clustering, Google Cloud, BigQuery, Apache Spark, Databricks</dd>
 <dt>Languages</dt><dd>Python, C++, SQL, R, Java, Kotlin</dd>
 <dt>Spoken</dt><dd>English (C1), Italian (A2), Urdu (native)</dd>
 </dl>
@@ -396,7 +425,7 @@ footer{margin-top:90px;border-top:1px solid var(--line);overflow:hidden}
 <div class="view" data-v="data" hidden>
 <a class="back" href="#top">← Home</a>
 <h1 class="vh">Data &amp; Software</h1>
-<p class="vs">Cloud data pipelines and the mobile apps I shipped before moving into machine learning.</p>
+<p class="vs">Cloud data pipelines, statistical learning in R, and the mobile apps I shipped before moving into machine learning.</p>
 
 <article class="proj"><div class="pi" data-t="t-retail"></div><div>
 <span class="tag">Data engineering, clustering</span>
@@ -404,6 +433,36 @@ footer{margin-top:90px;border-top:1px solid var(--line);overflow:hidden}
 <p>An end-to-end pipeline on Google Cloud for an online retail dataset: raw files land in Cloud Storage, are loaded and cleaned in BigQuery, processed with Spark on Databricks, and grouped into customer segments with K-Means.</p>
 <div class="chips"><span>Google Cloud</span><span>BigQuery</span><span>Apache Spark</span><span>Databricks</span><span>K-Means</span></div>
 <div class="lks"><a class="lk" href="https://github.com/Salman53/Repository-name-online-retail-cloud-project" target="_blank" rel="noopener">GitHub</a></div>
+</div></article>
+
+<article class="proj"><div class="pi" data-t="t-wine"></div><div>
+<span class="tag">Statistical learning, classification</span>
+<h3>White Wine Quality Prediction</h3>
+<p>Predicts whether a white wine is good or bad from 11 physicochemical measurements such as acidity, residual sugar, pH, density and alcohol, using the UCI Wine Quality dataset (3,917 training and 354 test samples).</p>
+<div class="stats"><div><b>83.1%</b><span>Random Forest accuracy</span></div><div><b>0.894</b><span>AUC</span></div><div><b>0.607</b><span>Cohen’s kappa</span></div></div>
+<h4>What I did</h4>
+<ol>
+<li><b>Explored the data</b> with histograms, correlation heatmaps and scatter plots, and turned the quality score into a good/bad label.</li>
+<li><b>Compared three models</b>: Logistic Regression (77.0%, AUC 0.794), a Decision Tree (75.9%, AUC 0.739) and a Random Forest (83.1%, AUC 0.894), judged on accuracy, precision, recall per class, balanced accuracy, AUC and kappa.</li>
+<li><b>Found the drivers:</b> higher alcohol goes with better wine, volatile acidity with worse, and density and sulphur dioxide also matter.</li>
+</ol>
+<div class="chips"><span>R</span><span>tidyverse</span><span>caret</span><span>randomForest</span><span>rpart</span><span>pROC</span></div>
+<div class="lks"><a class="lk" href="https://github.com/Salman53/White-Wine-Quality-Report" target="_blank" rel="noopener">GitHub</a></div>
+</div></article>
+
+<article class="proj"><div class="pi" data-t="t-rock"></div><div>
+<span class="tag">Statistical learning, unsupervised</span>
+<h3>Statistical Learning on Rock Samples</h3>
+<p>A full statistical analysis of R’s <i>rock</i> dataset: 48 core samples from a petroleum reservoir, described by pore area, perimeter, shape and permeability, to find patterns linked to how productive the reservoir is.</p>
+<div class="stats"><div><b>48</b><span>rock samples</span></div><div><b>&gt; 88%</b><span>variance in PC1 + PC2</span></div><div><b>2–3</b><span>natural clusters</span></div></div>
+<h4>What I did</h4>
+<ol>
+<li><b>Fitted distributions</b> (exponential, gamma, Weibull, log-normal and more) and compared them by AIC and BIC; Weibull and gamma fit the pore measurements best.</li>
+<li><b>Reduced dimensions with PCA:</b> the first two components keep more than 88% of the variance.</li>
+<li><b>Clustered the samples</b> with hierarchical clustering, K-means, K-medoids (PAM) and Gaussian mixtures chosen by BIC. All point to 2–3 groups that separate by permeability and pore structure.</li>
+</ol>
+<div class="chips"><span>R</span><span>PCA</span><span>K-means</span><span>PAM</span><span>mclust</span><span>gamlss</span></div>
+<div class="lks"><a class="lk" href="https://github.com/Salman53/Statistical-Learning-Report-for-rock-dataset" target="_blank" rel="noopener">GitHub</a></div>
 </div></article>
 
 <article class="proj"><div class="pi" data-t="t-android"></div><div>
